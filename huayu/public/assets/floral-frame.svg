@@ -1,26 +1,66 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="430" height="900" viewBox="0 0 430 900" fill="none">
+<svg xmlns="http://www.w3.org/2000/svg" width="460" height="1024" viewBox="0 0 460 1024" fill="none">
   <defs>
-    <linearGradient id="stem" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#b8cdb8"/><stop offset="1" stop-color="#e4d6c7"/></linearGradient>
-    <radialGradient id="petal"><stop stop-color="#fff"/><stop offset=".65" stop-color="#f6e5e6"/><stop offset="1" stop-color="#e9c9cf"/></radialGradient>
-    <radialGradient id="cream"><stop stop-color="#fffdf5"/><stop offset="1" stop-color="#e9dabc"/></radialGradient>
-    <filter id="blur"><feGaussianBlur stdDeviation="12"/></filter>
-    <g id="flower"><ellipse rx="7" ry="15" transform="translate(0 -10)" fill="url(#petal)"/><ellipse rx="7" ry="15" transform="rotate(72) translate(0 -10)" fill="url(#petal)"/><ellipse rx="7" ry="15" transform="rotate(144) translate(0 -10)" fill="url(#petal)"/><ellipse rx="7" ry="15" transform="rotate(216) translate(0 -10)" fill="url(#petal)"/><ellipse rx="7" ry="15" transform="rotate(288) translate(0 -10)" fill="url(#petal)"/><circle r="6" fill="url(#cream)"/></g>
-    <g id="bud"><circle r="8" fill="url(#petal)"/><circle cx="-5" cy="-4" r="6" fill="#fff8f5"/><circle cx="5" cy="-4" r="6" fill="#efd5d9"/><circle cy="-8" r="6" fill="#fff"/></g>
+    <linearGradient id="stem" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#9eaf9c"/><stop offset=".52" stop-color="#c6cbb7"/><stop offset="1" stop-color="#d9c4b5"/></linearGradient>
+    <linearGradient id="leaf" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#dce5d5"/><stop offset=".48" stop-color="#aebfaa"/><stop offset="1" stop-color="#879e8b"/></linearGradient>
+    <radialGradient id="pinkPetal" cx="35%" cy="28%" r="75%"><stop stop-color="#fffdfb"/><stop offset=".42" stop-color="#f8e4e5"/><stop offset=".78" stop-color="#eec7ce"/><stop offset="1" stop-color="#dcaab5"/></radialGradient>
+    <radialGradient id="pinkHeart" cx="38%" cy="32%" r="70%"><stop stop-color="#fff7f5"/><stop offset=".5" stop-color="#efc3ca"/><stop offset="1" stop-color="#c98796"/></radialGradient>
+    <radialGradient id="whitePetal" cx="32%" cy="25%" r="80%"><stop stop-color="#fff"/><stop offset=".68" stop-color="#faf8f1"/><stop offset="1" stop-color="#dedfd2"/></radialGradient>
+    <radialGradient id="cream" cx="35%" cy="30%"><stop stop-color="#fffbe9"/><stop offset=".6" stop-color="#ead9b6"/><stop offset="1" stop-color="#c7aa7f"/></radialGradient>
+    <filter id="soft" x="-60%" y="-60%" width="220%" height="220%"><feGaussianBlur stdDeviation="18"/></filter>
+    <filter id="flowerShadow" x="-60%" y="-60%" width="220%" height="220%"><feDropShadow dx="1" dy="3" stdDeviation="3" flood-color="#8d7473" flood-opacity=".2"/></filter>
+    <g id="leafSprig" stroke="url(#stem)" stroke-width="1.4" stroke-linecap="round">
+      <path d="M0 0C24-30 47-59 79-83"/>
+      <g fill="url(#leaf)" stroke="none">
+        <ellipse cx="20" cy="-23" rx="5" ry="13" transform="rotate(-48 20 -23)"/><ellipse cx="29" cy="-34" rx="5" ry="14" transform="rotate(42 29 -34)"/>
+        <ellipse cx="43" cy="-48" rx="5" ry="13" transform="rotate(-42 43 -48)"/><ellipse cx="54" cy="-59" rx="4" ry="12" transform="rotate(48 54 -59)"/>
+        <ellipse cx="67" cy="-72" rx="4" ry="11" transform="rotate(-38 67 -72)"/>
+      </g>
+    </g>
+    <g id="rose" filter="url(#flowerShadow)">
+      <g fill="url(#pinkPetal)">
+        <ellipse rx="13" ry="24" transform="translate(0 -10)"/><ellipse rx="13" ry="24" transform="rotate(45) translate(0 -10)"/>
+        <ellipse rx="13" ry="24" transform="rotate(90) translate(0 -10)"/><ellipse rx="13" ry="24" transform="rotate(135) translate(0 -10)"/>
+        <ellipse rx="13" ry="24" transform="rotate(180) translate(0 -10)"/><ellipse rx="13" ry="24" transform="rotate(225) translate(0 -10)"/>
+        <ellipse rx="13" ry="24" transform="rotate(270) translate(0 -10)"/><ellipse rx="13" ry="24" transform="rotate(315) translate(0 -10)"/>
+      </g>
+      <g fill="url(#pinkHeart)">
+        <ellipse rx="10" ry="17" transform="rotate(22) translate(0 -6)"/><ellipse rx="10" ry="17" transform="rotate(94) translate(0 -6)"/>
+        <ellipse rx="10" ry="17" transform="rotate(166) translate(0 -6)"/><ellipse rx="10" ry="17" transform="rotate(238) translate(0 -6)"/><ellipse rx="10" ry="17" transform="rotate(310) translate(0 -6)"/>
+      </g>
+      <circle r="11" fill="url(#pinkHeart)"/><path d="M-7 1C-5-8 8-9 8-1C8 7-3 10-6 4C-9-2 0-5 3-1C5 3 0 5-2 2" stroke="#c98f9b" stroke-width="1.3" stroke-linecap="round" opacity=".72"/>
+      <ellipse cx="-8" cy="-15" rx="5" ry="9" transform="rotate(-35 -8 -15)" fill="#fff" opacity=".38"/>
+    </g>
+    <g id="whiteFlower" filter="url(#flowerShadow)">
+      <g fill="url(#whitePetal)"><ellipse rx="8" ry="18" transform="translate(0 -7)"/><ellipse rx="8" ry="18" transform="rotate(72) translate(0 -7)"/><ellipse rx="8" ry="18" transform="rotate(144) translate(0 -7)"/><ellipse rx="8" ry="18" transform="rotate(216) translate(0 -7)"/><ellipse rx="8" ry="18" transform="rotate(288) translate(0 -7)"/></g>
+      <circle r="6" fill="url(#cream)"/><g fill="#fff9dc"><circle cx="-3" cy="-2" r="1.2"/><circle cx="3" cy="-1" r="1.2"/><circle cy="3" r="1.2"/></g>
+    </g>
+    <g id="babyBreath" stroke="#b9c2ae" stroke-width="1" stroke-linecap="round">
+      <path d="M0 30 2 0M2 12-13-3M2 8 17-9M1 20-19 12M2 18 22 8"/>
+      <g fill="#fffef8" stroke="#e3e2d7" stroke-width=".6"><circle cx="2" cy="-1" r="4"/><circle cx="-14" cy="-4" r="4.5"/><circle cx="18" cy="-10" r="4"/><circle cx="-20" cy="11" r="3.8"/><circle cx="23" cy="7" r="4.2"/><circle cx="-7" cy="3" r="3"/><circle cx="11" cy="1" r="3.2"/></g>
+    </g>
+    <g id="cluster">
+      <use href="#leafSprig" transform="rotate(-28) scale(1.1)"/><use href="#leafSprig" transform="rotate(74) scale(.85)"/><use href="#leafSprig" transform="rotate(156) scale(.8)"/>
+      <use href="#babyBreath" transform="translate(-35 -26) rotate(-24)"/><use href="#babyBreath" transform="translate(28 -24) rotate(31) scale(.9)"/>
+      <use href="#whiteFlower" transform="translate(-25 6) scale(.82)"/><use href="#whiteFlower" transform="translate(24 -5) scale(.7)"/><use href="#rose" transform="scale(.88)"/>
+    </g>
   </defs>
-  <ellipse cx="40" cy="160" rx="70" ry="190" fill="#f6dfe3" opacity=".2" filter="url(#blur)"/>
-  <ellipse cx="400" cy="690" rx="65" ry="210" fill="#dce8db" opacity=".25" filter="url(#blur)"/>
-  <g opacity=".58" stroke="url(#stem)" stroke-width="2" stroke-linecap="round">
-    <path d="M-10 30C70 70 30 145 65 210S15 330 45 400"/>
-    <path d="M0 850C65 800 20 720 70 665S38 540 65 490"/>
-    <path d="M435 90C355 120 410 205 365 260S420 390 375 450"/>
-    <path d="M440 790C355 750 410 675 365 610S415 520 380 475"/>
-    <path d="M22 104c30-8 42-28 47-50M38 178c-27-8-36-26-38-46M44 300c28-6 39-24 45-45M390 176c-25-6-36-25-41-44M383 332c28-9 37-27 41-47M48 740c27-7 38-25 43-46M389 704c-27-6-37-24-43-43"/>
+  <ellipse cx="20" cy="180" rx="66" ry="210" fill="#f4dce1" opacity=".25" filter="url(#soft)"/>
+  <ellipse cx="448" cy="632" rx="65" ry="255" fill="#dce7dc" opacity=".32" filter="url(#soft)"/>
+  <ellipse cx="225" cy="1000" rx="240" ry="65" fill="#f2dfe0" opacity=".2" filter="url(#soft)"/>
+  <g stroke="url(#stem)" stroke-width="1.5" stroke-linecap="round" opacity=".56">
+    <path d="M-12 24C66 63 24 135 61 201S12 326 44 407S4 543 41 603"/>
+    <path d="M470 51C392 100 441 176 395 244S442 374 404 455S450 586 409 655"/>
+    <path d="M-8 1012C66 951 5 884 54 819S15 706 53 645"/>
+    <path d="M470 1000C390 951 442 875 394 814S439 704 408 646"/>
+    <path d="M20 103C35 85 43 63 42 43M38 180C13 169 4 149 2 129M40 308C65 294 75 275 78 253M399 181C375 168 365 148 363 128M410 348C434 333 443 312 444 292M40 824C66 809 75 790 78 768M399 869C375 854 365 833 363 812"/>
   </g>
-  <g opacity=".72">
-    <use href="#flower" transform="translate(18 68) scale(.85) rotate(-18)"/><use href="#bud" transform="translate(55 116) scale(.7)"/><use href="#flower" transform="translate(28 205) scale(.62)"/><use href="#bud" transform="translate(51 345) scale(.75)"/>
-    <use href="#flower" transform="translate(405 106) scale(.8) rotate(22)"/><use href="#bud" transform="translate(372 224) scale(.75)"/><use href="#flower" transform="translate(402 384) scale(.65)"/>
-    <use href="#flower" transform="translate(23 824) scale(.9)"/><use href="#bud" transform="translate(61 755) scale(.72)"/><use href="#flower" transform="translate(43 628) scale(.62)"/>
-    <use href="#flower" transform="translate(404 786) scale(.85)"/><use href="#bud" transform="translate(371 686) scale(.8)"/><use href="#flower" transform="translate(405 546) scale(.6)"/>
+  <g opacity=".82">
+    <use href="#cluster" transform="translate(4 40) rotate(-18) scale(.82)"/><use href="#whiteFlower" transform="translate(50 125) scale(.56)"/><use href="#babyBreath" transform="translate(21 201) rotate(-15)"/>
+    <use href="#cluster" transform="translate(455 93) rotate(24) scale(.82)"/><use href="#rose" transform="translate(414 226) scale(.43)"/><use href="#babyBreath" transform="translate(438 310) rotate(24)"/>
+    <use href="#whiteFlower" transform="translate(13 393) scale(.53)"/><use href="#rose" transform="translate(448 472) scale(.4)"/><use href="#cluster" transform="translate(4 655) rotate(-12) scale(.62)"/>
+    <use href="#cluster" transform="translate(455 716) rotate(18) scale(.7)"/><use href="#babyBreath" transform="translate(21 806) rotate(-22)"/>
+    <use href="#cluster" transform="translate(16 982) rotate(-16) scale(1.12)"/><use href="#rose" transform="translate(93 1008) scale(.64)"/><use href="#whiteFlower" transform="translate(142 1010) scale(.52)"/>
+    <use href="#cluster" transform="translate(444 984) rotate(20) scale(1.1)"/><use href="#rose" transform="translate(366 1011) scale(.65)"/><use href="#babyBreath" transform="translate(309 1005) rotate(70)"/>
   </g>
-  <g fill="#fff" opacity=".65"><circle cx="89" cy="56" r="3"/><circle cx="342" cy="52" r="4"/><circle cx="21" cy="465" r="3"/><circle cx="401" cy="480" r="3"/><circle cx="85" cy="870" r="4"/><circle cx="344" cy="850" r="3"/></g>
+  <g fill="#fff" opacity=".8"><circle cx="86" cy="46" r="3"/><circle cx="371" cy="52" r="3.5"/><circle cx="22" cy="517" r="2.5"/><circle cx="432" cy="563" r="3"/><circle cx="206" cy="994" r="3"/><circle cx="273" cy="1006" r="2.5"/></g>
 </svg>

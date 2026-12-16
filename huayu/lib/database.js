@@ -51,12 +51,12 @@ function createInitialData(now = new Date()) {
   const products = [
     {
       id: 'g1',
-      name: '炽烈告白',
+      name: '红玫瑰复古花束',
       category: '告白',
       price: 168,
       marketPrice: 228,
       status: '上架',
-      image: '/assets/products/rose.jpg',
+      image: '/assets/products/rose-classic.jpg',
       description: '红玫瑰与尤加利叶组成的热烈告白花束。',
       tags: ['红玫瑰', '告白', '热卖'],
       recipes: { rose: 11, eucalyptus: 1, paper: 1 },
@@ -87,12 +87,12 @@ function createInitialData(now = new Date()) {
     },
     {
       id: 'g4',
-      name: '向阳而生',
+      name: '向阳向日葵花束',
       category: '慰问',
       price: 128,
       marketPrice: 168,
       status: '上架',
-      image: '/assets/products/sunflower.jpg',
+      image: '/assets/products/sunflower-classic.jpg',
       description: '明亮向日葵搭配清新叶材，送去温暖与力量。',
       tags: ['向日葵', '慰问'],
       recipes: { sunflower: 6, eucalyptus: 1, paper: 1 },
@@ -215,9 +215,9 @@ function createInitialData(now = new Date()) {
     products,
     inventory,
     banners: [
-      { id: 'banner-1', title: '把心意交给花', subtitle: '今日鲜花，准时送达', image: '/assets/products/rose.jpg', productId: 'g1', status: 'active' },
-      { id: 'banner-2', title: '午后花园', subtitle: '一束花，装下整个春天', image: '/assets/products/mixed.jpg', productId: 'g2', status: 'active' },
-      { id: 'banner-3', title: '向阳而生', subtitle: '给努力生活的自己一束光', image: '/assets/products/sunflower.jpg', productId: 'g4', status: 'active' },
+      { id: 'banner-1', title: '向阳而生', subtitle: '一束向日葵，把温暖和力量送给重要的人', image: '/assets/products/hero-sunflower.jpg', productId: 'g4', status: 'active' },
+      { id: 'banner-2', title: '把心意交给花', subtitle: '今日鲜花，准时送达', image: '/assets/products/rose-classic.jpg', productId: 'g1', status: 'active' },
+      { id: 'banner-3', title: '午后花园', subtitle: '一束花，装下整个春天', image: '/assets/products/mixed.jpg', productId: 'g2', status: 'active' },
       { id: 'banner-4', title: '18点余花盲盒', subtitle: '限时惊喜，让美好不被辜负', image: '/assets/products/tulip.jpg', productId: 'b1', status: 'active' },
     ],
     coupons: [

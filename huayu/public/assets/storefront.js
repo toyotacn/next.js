@@ -83,6 +83,7 @@ function renderAll() {
   renderHero()
   renderShortcuts()
   renderProducts()
+  renderStorePreview()
   renderCategories()
   renderCart()
   renderProfile()
@@ -137,24 +138,24 @@ function renderHero() {
 
 function renderShortcuts() {
   const categories = [
-    ['告白', 'heart', '#fbe2e8', '#df4465'], ['花束', 'bouquet', '#fff0df', '#ca8a39'],
-    ['生日', 'cake', '#eee8f8', '#9271bc'], ['慰问', 'leaf', '#e6f3e9', '#5a9e70'], ['盲盒', 'gift', '#eee8f7', '#9269bc']
+    ['告白', 'color-heart'], ['花束', 'color-bouquet'],
+    ['生日', 'color-cake'], ['慰问', 'color-leaf'], ['盲盒', 'color-gift']
   ].filter(([label]) => label !== '盲盒' || feature('blindbox'))
   const features = [
-    ['game', '接花游戏', 'game', '#fbe2e8', '#df4465', 'game'],
-    ['seedSystem', '我的花园', 'garden', '#e7f2e4', '#69a15d', 'garden'],
-    ['lotteryEnabled', '限时抽奖', 'lottery', '#fff1d9', '#c69234', 'lottery'],
-    ['newUser', '优惠券', 'ticket', '#eee8f7', '#9269bc', 'coupons']
+    ['game', '接花游戏', 'color-game', 'game'],
+    ['seedSystem', '我的花园', 'color-garden', 'garden'],
+    ['lotteryEnabled', '限时抽奖', 'color-lottery', 'lottery'],
+    ['newUser', '优惠券', 'color-ticket', 'coupons']
   ]
-  $('shortcuts').innerHTML = `<div class="shortcut-grid">${categories.map(([label, glyph, bg, color]) => shortcutMarkup(label, glyph, bg, color, 'shortcut-category', label)).join('')}</div>
-    <div class="shortcut-grid features">${features.filter(([key]) => feature(key)).map(([key, label, glyph, bg, color, action]) => shortcutMarkup(label, glyph, bg, color, action, key)).join('')}</div>`
+  $('shortcuts').innerHTML = `<div class="shortcut-grid">${categories.map(([label, glyph]) => shortcutMarkup(label, glyph, '', '', 'shortcut-category', label)).join('')}</div>
+    <div class="shortcut-grid features">${features.filter(([key]) => feature(key)).map(([key, label, glyph, action]) => shortcutMarkup(label, glyph, '', '', action, key)).join('')}</div>`
 }
 
 function shortcutMarkup(label, glyph, bg, color, action, value) {
   return `<button class="shortcut" type="button" data-action="${action}" data-value="${esc(value)}"><span class="shortcut-icon" style="--icon-bg:${bg};--icon-color:${color}">${icon(glyph)}</span><span>${label}</span></button>`
 }
 
-function productCard(product) {
+function productCard(product, compact = false) {
   const stock = Number(product.stock || 0)
   const stockClass = stock <= 0 ? 'out' : stock <= 10 ? 'low' : ''
   const stockText = stock <= 0 ? '已售罄' : stock <= 10 ? `仅剩 ${stock} 件` : `花材充足 · 可制作 ${stock} 件`
@@ -162,12 +163,12 @@ function productCard(product) {
   return `<article class="product-card">
     <button type="button" class="product-image-button" data-action="open-product" data-id="${esc(product.id)}" aria-label="查看${esc(product.name)}">
       <img class="product-image" src="${esc(product.image)}" alt="${esc(product.name)}" loading="lazy">
-      ${tag ? `<span class="product-tag">${esc(tag)}</span>` : ''}
+      ${tag ? `<span class="product-tag ${tag === '新品' ? 'new' : ''}">${esc(tag)}</span>` : ''}
     </button>
-    <div class="product-info">
-      <h3>${esc(product.name)}</h3><p class="product-sub">${esc(product.sub || product.description || product.category)}</p>
+    <div class="product-info ${compact ? 'compact' : ''}">
+      <h3>${esc(product.name)}</h3>${compact ? '' : `<p class="product-sub">${esc(product.sub || product.description || product.category)}</p>
       <span class="stock ${stockClass}">${stockText}</span>
-      <div class="product-bottom"><div class="price"><small>¥</small>${Number(product.price)}<del>¥${Number(product.marketPrice || 0)}</del></div><span class="likes">${icon('heart')}${product.likes || likes[product.id] || 0}</span></div>
+      <div class="product-bottom"><div class="price"><small>¥</small>${Number(product.price)}<del>¥${Number(product.marketPrice || 0)}</del></div><span class="likes">${icon('heart')}${product.likes || likes[product.id] || 0}</span></div>`}
     </div>
   </article>`
 }
@@ -185,7 +186,12 @@ function visibleProducts(topic = app.topic) {
 
 function renderProducts() {
   const list = visibleProducts()
-  $('productGrid').innerHTML = list.length ? list.map(productCard).join('') : '<div class="empty" style="grid-column:1/-1">没有找到匹配的花礼</div>'
+  if (app.topic === '推荐' && !$('searchInput').value.trim()) {
+    const order = ['g1', 'g4', 'g2', 'g3', 'g5', 'b1']
+    const rank = (product) => order.includes(product.id) ? order.indexOf(product.id) : order.length
+    list.sort((left, right) => rank(left) - rank(right))
+  }
+  $('productGrid').innerHTML = list.length ? list.map((product) => productCard(product, true)).join('') : '<div class="empty" style="grid-column:1/-1">没有找到匹配的花礼</div>'
 }
 
 function renderCategories() {
@@ -387,11 +393,33 @@ function openWorkshop() {
   }).join('')}${crafts.length ? `<div class="section-heading" style="margin:22px 0 14px"><h2>我的作品</h2></div>${crafts.map((craft) => `<article class="content-card"><h3>${esc(craft.name)}</h3><p>${formatDate(craft.createdAt)}</p></article>`).join('')}` : ''}`)
 }
 
+function storeNavigationUri(store) {
+  const destination = `${Number(store.lng || 0)},${Number(store.lat || 0)},${store.name || '纯白·花屿'}`
+  return `https://uri.amap.com/navigation?to=${encodeURIComponent(destination)}&mode=walk&policy=1&src=huayu&coordinate=wgs84&callnative=0`
+}
+
+function renderStorePreview() {
+  const target = $('storePreview')
+  if (!target) return
+  const store = app.state.settings?.store || {}
+  const delivery = app.state.settings?.delivery || {}
+  const navigation = storeNavigationUri(store)
+  target.innerHTML = `<div class="section-heading"><h2>到店赏花</h2><span>门店实景</span></div><article class="store-home-card">
+    <button class="store-home-photo" type="button" data-action="store-info" aria-label="查看门店实景"><img src="/assets/store/storefront.jpg" alt="纯白·花屿门店外观" loading="lazy"><span>纯白·花屿 · 静安花房</span></button>
+    <div class="store-home-content"><h3>${esc(store.name || '纯白·花屿')}</h3><p>${icon('map')}${esc(store.address || '')}</p><p>${icon('clock')}营业 ${esc(delivery.bizOpen || '09:00')} - ${esc(delivery.bizClose || '21:00')}</p><div class="store-card-actions"><a class="primary-button" href="${esc(navigation)}" target="_blank" rel="noopener">${icon('map')}门店导航</a><button class="secondary-button" type="button" data-action="store-info">门店详情</button></div></div>
+    <button class="store-map-thumb" type="button" data-action="store-info" aria-label="查看门店地图"><img src="/assets/store/map.svg" alt="纯白·花屿位于南京西路1266号的地图示意" loading="lazy"></button>
+  </article>`
+}
+
 function openStoreInfo() {
   const store = app.state.settings?.store || {}
   const delivery = app.state.settings?.delivery || {}
-  const uri = `https://uri.amap.com/marker?position=${encodeURIComponent(store.lng || '')},${encodeURIComponent(store.lat || '')}&name=${encodeURIComponent(store.name || '纯白·花屿')}&coordinate=wgs84&callnative=0`
-  openSheet('门店信息', `<div class="content-card"><h2>${esc(store.name || '纯白·花屿')}</h2><p>${icon('map')} ${esc(store.address || '')}</p><p>${icon('phone')} ${esc(store.phone || '')}</p><p>${icon('clock')} 营业 ${esc(delivery.bizOpen || '09:00')} - ${esc(delivery.bizClose || '21:00')}</p><p>${delivery.acceptOrders === false ? '当前暂停接单' : '当前接受订单与预订'}</p></div><a class="primary-button block-button" style="display:block;text-align:center;text-decoration:none" href="${esc(uri)}" target="_blank" rel="noopener">打开地图导航</a>`)
+  const navigation = storeNavigationUri(store)
+  const phone = String(store.phone || '').replace(/\s/g, '')
+  openSheet('门店信息', `<div class="store-gallery"><figure><img src="/assets/store/storefront.jpg" alt="纯白·花屿门店外观"><figcaption>门店外观</figcaption></figure><figure><img src="/assets/store/workshop.jpg" alt="纯白·花屿花艺工作区"><figcaption>花艺工作区</figcaption></figure></div>
+    <div class="store-map"><img src="/assets/store/map.svg" alt="门店地图示意，位于上海市静安区南京西路1266号"><a href="${esc(navigation)}" target="_blank" rel="noopener" aria-label="打开高德地图导航">${icon('map')}去这里</a></div>
+    <div class="content-card store-contact-card"><h2>${esc(store.name || '纯白·花屿')}</h2><p>${icon('map')}${esc(store.address || '')}</p><p>${icon('phone')}${esc(store.phone || '')}</p><p>${icon('clock')}营业 ${esc(delivery.bizOpen || '09:00')} - ${esc(delivery.bizClose || '21:00')}</p><span class="status">${delivery.acceptOrders === false ? '当前暂停接单' : '当前接受订单与预订'}</span></div>
+    <div class="store-detail-actions"><a class="primary-button" href="${esc(navigation)}" target="_blank" rel="noopener">${icon('map')}开始导航</a><a class="secondary-button" href="tel:${esc(phone)}">${icon('phone')}联系门店</a></div>`)
 }
 
 function gameDuration() {

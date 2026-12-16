@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#fdfbf7">
+  <meta name="theme-color" content="#fbfaf6">
   <title>纯白·花屿</title>
   <link rel="stylesheet" href="/assets/storefront.css">
   <script src="/assets/storefront.js" defer></script>
@@ -14,7 +14,6 @@
     <header class="navbar">
       <button class="nav-back icon-button" id="backButton" type="button" aria-label="返回" hidden><svg><use href="/assets/icons.svg#back"/></svg></button>
       <h1 id="navTitle">纯白·花屿</h1>
-      <button class="nav-store icon-button" type="button" data-action="store-info" aria-label="门店信息"><svg><use href="/assets/icons.svg#store"/></svg></button>
     </header>
 
     <main class="content">
@@ -28,8 +27,9 @@
         <section class="shortcut-card" id="shortcuts" aria-label="快捷服务"></section>
         <section class="recommendations">
           <div class="section-heading"><h2>为你推荐</h2></div>
-          <div class="product-grid" id="productGrid"></div>
+          <div class="product-grid home-products" id="productGrid"></div>
         </section>
+        <section class="store-preview" id="storePreview" aria-label="门店实景与导航"></section>
       </section>
 
       <section class="view" id="categoryView" data-view="category" hidden>
