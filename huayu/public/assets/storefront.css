@@ -14,7 +14,14 @@
   --raised: 5px 6px 14px rgba(139,119,102,.18), -5px -5px 12px rgba(255,255,255,.94);
   --inset: inset 2px 3px 7px rgba(139,119,102,.14), inset -3px -3px 7px rgba(255,255,255,.9);
 }
-* { box-sizing: border-box; }
+* { box-sizing: border-box; scrollbar-width: thin; scrollbar-color: #d9adb9 transparent; }
+html { scroll-behavior: smooth; }
+::-webkit-scrollbar { width: 8px; height: 8px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { min-height: 44px; border: 2px solid transparent; border-radius: 999px; background: linear-gradient(180deg, #e8c4cd, #cfa2b1) padding-box; }
+::-webkit-scrollbar-thumb:hover { background: linear-gradient(180deg, #dca4b4, #bd7f94) padding-box; }
+::-webkit-scrollbar-button { display: none; }
+::-webkit-scrollbar-corner { background: transparent; }
 html { background: #eae5df; }
 body { margin: 0; color: var(--ink); font-family: "PingFang SC", "Microsoft YaHei", system-ui, sans-serif; font-size: 14px; }
 button, input, textarea, select { font: inherit; }
@@ -157,7 +164,7 @@ svg { width: 24px; height: 24px; fill: none; stroke: currentColor; stroke-width:
 .sheet-header { flex: 0 0 auto; min-height: 62px; padding: 12px 18px; display: flex; align-items: center; justify-content: space-between; border-bottom: 1px solid var(--line); background: rgba(255,255,255,.85); }
 .sheet-header h2 { margin: 0; font-size: 19px; }
 .sheet-header .icon-button { box-shadow: none; }
-.sheet-body { padding: 16px 18px max(22px, env(safe-area-inset-bottom)); overflow-y: auto; }
+.sheet-body { padding: 16px 18px max(22px, env(safe-area-inset-bottom)); overflow-y: auto; overscroll-behavior: contain; scroll-behavior: smooth; }
 .detail-image { width: 100%; max-height: 320px; object-fit: cover; border-radius: 20px; }
 .detail-title { margin: 16px 0 6px; font-size: 23px; }
 .detail-description { color: #736963; line-height: 1.8; }
@@ -169,7 +176,11 @@ svg { width: 24px; height: 24px; fill: none; stroke: currentColor; stroke-width:
 .form-row input, .form-row textarea, .form-row select, .input { width: 100%; min-height: 43px; padding: 10px 12px; border: 1px solid #eee3db; border-radius: 13px; outline: 0; background: #f8f4ee; color: var(--ink); box-shadow: var(--inset); }
 .form-row textarea { min-height: 74px; resize: vertical; }
 .check-row { display: flex; align-items: center; gap: 8px; }
-.check-row input { width: 18px; height: 18px; accent-color: var(--red); }
+.check-row input { width: 18px; height: 18px; flex: 0 0 auto; accent-color: var(--red); }
+.same-orderer { flex-wrap: wrap; padding: 10px 12px; border-radius: 13px; background: #f8f3f2; }
+.same-orderer > span { color: #514a47; font-size: 12px; font-weight: 600; }
+.same-orderer small { margin-left: auto; color: var(--muted); font-size: 11px; }
+.recipient-fields { transition: opacity .2s ease; }
 .checkout-section { margin-bottom: 15px; padding: 15px; border-radius: 18px; background: rgba(255,255,255,.9); box-shadow: 0 5px 16px rgba(100,80,60,.07); }
 .checkout-section h3 { margin: 0 0 13px; font-size: 15px; }
 .delivery-options { display: flex; gap: 10px; margin-bottom: 13px; }

@@ -6,7 +6,14 @@
   --raised: 5px 6px 13px rgba(139,119,130,.18), -4px -4px 10px rgba(255,255,255,.94);
   --inset: inset 3px 4px 8px rgba(139,119,130,.14), inset -3px -3px 7px rgba(255,255,255,.94);
 }
-* { box-sizing: border-box; }
+* { box-sizing: border-box; scrollbar-width: thin; scrollbar-color: #c9b3c7 transparent; }
+html { scroll-behavior: smooth; }
+::-webkit-scrollbar { width: 8px; height: 8px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { min-height: 44px; border: 2px solid transparent; border-radius: 999px; background: linear-gradient(180deg, #d9c5d4, #aebcd4) padding-box; }
+::-webkit-scrollbar-thumb:hover { background: linear-gradient(180deg, #c6a6bd, #8fa6c8) padding-box; }
+::-webkit-scrollbar-button { display: none; }
+::-webkit-scrollbar-corner { background: transparent; }
 body { margin: 0; background: linear-gradient(135deg, #fbf8f7, #f3f3f6 58%, #f4f5f0); color: var(--ink); font-family: "PingFang SC", "Microsoft YaHei", system-ui, sans-serif; font-size: 14px; }
 button, input, textarea, select { font: inherit; }
 button { cursor: pointer; color: inherit; }
@@ -142,7 +149,7 @@ td { padding: 14px 15px; border-top: 1px solid #f1ebe5; vertical-align: middle; 
 .drawer::backdrop { background: rgba(47,39,34,.35); backdrop-filter: blur(2px); }
 .drawer-header { flex: 0 0 auto; min-height: 72px; padding: 15px 22px; display: flex; align-items: center; justify-content: space-between; border-bottom: 1px solid var(--line); background: rgba(255,255,255,.8); }
 .drawer-header h2 { margin: 0; font-size: 20px; }
-.drawer-body { flex: 1; padding: 20px 22px 35px; overflow-y: auto; }
+.drawer-body { flex: 1; padding: 20px 22px 35px; overflow-y: auto; overscroll-behavior: contain; scroll-behavior: smooth; }
 .drawer-footer { position: sticky; bottom: -35px; margin: 20px -22px -35px; padding: 15px 22px max(15px, env(safe-area-inset-bottom)); display: flex; justify-content: flex-end; gap: 10px; border-top: 1px solid var(--line); background: rgba(253,251,247,.96); backdrop-filter: blur(12px); }
 .recipe-row { display: grid; grid-template-columns: 1fr 100px 36px; gap: 8px; align-items: center; margin-bottom: 9px; }
 .recipe-row select, .recipe-row input { min-width: 0; min-height: 40px; padding: 8px; border: 1px solid var(--line); border-radius: 10px; background: #fff; }

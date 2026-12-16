@@ -315,9 +315,9 @@ function openCheckout() {
   const accept = delivery.acceptOrders !== false
   const coupons = availableCustomerCoupons()
   openSheet('确认订单', `<form id="checkoutForm" class="form-grid">
-    <div class="checkout-section"><h3>订货人信息</h3><div class="form-grid"><div class="form-row two"><div class="form-row"><label for="ordererName">订货人姓名</label><input id="ordererName" name="ordererName" value="${esc(profile.ordererName || '')}" required maxlength="30"></div><div class="form-row"><label for="ordererPhone">订货人电话</label><input id="ordererPhone" name="ordererPhone" type="tel" inputmode="numeric" value="${esc(profile.ordererPhone || '')}" required pattern="1[0-9]{10}"></div></div><label class="check-row"><input id="sameOrderer" type="checkbox">订货人即收货人</label></div></div>
+    <div class="checkout-section"><h3>订货人信息</h3><div class="form-grid"><div class="form-row two"><div class="form-row"><label for="ordererName">订货人姓名</label><input id="ordererName" name="ordererName" value="${esc(profile.ordererName || '')}" required maxlength="30"></div><div class="form-row"><label for="ordererPhone">订货人电话</label><input id="ordererPhone" name="ordererPhone" type="tel" inputmode="numeric" value="${esc(profile.ordererPhone || '')}" required pattern="1[0-9]{10}"></div></div><div class="form-row two recipient-fields" id="receiverFields"><div class="form-row"><label for="receiverName">收货人姓名</label><input id="receiverName" name="receiverName" value="${esc(profile.receiverName || '')}" required maxlength="30"></div><div class="form-row"><label for="receiverPhone">收货人电话</label><input id="receiverPhone" name="receiverPhone" type="tel" inputmode="numeric" value="${esc(profile.receiverPhone || '')}" required pattern="1[0-9]{10}"></div></div><label class="check-row same-orderer"><input id="sameOrderer" type="checkbox"><span>订货人即收货人</span><small>若订货人即收货人，请勾选</small></label></div></div>
     <div class="checkout-section"><h3>收货与配送</h3><div class="delivery-options"><button class="secondary-button active" type="button" data-action="delivery-method" data-value="delivery">同城配送</button><button class="secondary-button" type="button" data-action="delivery-method" data-value="pickup">到店自取</button></div>
-      <div class="form-grid"><div class="form-row two"><div class="form-row"><label for="receiverName">收货人姓名</label><input id="receiverName" name="receiverName" value="${esc(profile.receiverName || '')}" required maxlength="30"></div><div class="form-row"><label for="receiverPhone">收货人电话</label><input id="receiverPhone" name="receiverPhone" type="tel" inputmode="numeric" value="${esc(profile.receiverPhone || '')}" required pattern="1[0-9]{10}"></div></div>
+      <div class="form-grid">
       <div class="form-row"><label for="orderAddress">详细地址</label><textarea id="orderAddress" name="address" required maxlength="180" placeholder="街道、门牌号、楼栋房间号"></textarea></div>
       <div class="form-row two" id="distanceRow"><div class="form-row"><label for="deliveryDistance">配送距离（公里）</label><input id="deliveryDistance" type="number" min="0" max="100" step="0.1" value="2.4"></div><div class="form-row"><span class="field-label">定位辅助</span><button class="secondary-button" type="button" data-action="locate">使用当前位置</button></div></div>
       <div class="form-row"><label for="shipSlot">期望配送时段</label><input id="shipSlot" name="shipSlot" value="${esc(slot)}" required maxlength="60"></div></div></div>
@@ -329,6 +329,22 @@ function openCheckout() {
   updateCheckoutTotals()
 }
 
+function updateSameOrderer() {
+  const checkbox = $('sameOrderer')
+  const fields = $('receiverFields')
+  if (!checkbox || !fields) return
+  const same = checkbox.checked
+  fields.hidden = same
+  fields.querySelectorAll('input').forEach((input) => {
+    input.disabled = same
+    input.required = !same
+  })
+  if (same) {
+    $('receiverName').value = $('ordererName').value
+    $('receiverPhone').value = $('ordererPhone').value
+  }
+}
+
 async function submitOrder(form) {
   const button = form.querySelector('[type=submit]')
   button.disabled = true
@@ -336,7 +352,7 @@ async function submitOrder(form) {
   try {
     const body = {
       ordererName: form.elements.ordererName.value.trim(), ordererPhone: form.elements.ordererPhone.value.trim(),
-      receiverName: form.elements.receiverName.value.trim(), receiverPhone: form.elements.receiverPhone.value.trim(),
+      receiverName: ($('sameOrderer').checked ? form.elements.ordererName.value : form.elements.receiverName.value).trim(), receiverPhone: ($('sameOrderer').checked ? form.elements.ordererPhone.value : form.elements.receiverPhone.value).trim(),
       address: app.checkout.deliveryMethod === 'pickup' ? `到店自取 · ${form.elements.address.value.trim()}` : form.elements.address.value.trim(),
       deliveryMethod: app.checkout.deliveryMethod, distance: app.checkout.deliveryMethod === 'pickup' ? 0 : Number(form.querySelector('#deliveryDistance').value || 0),
       couponId: form.querySelector('#checkoutCoupon').value || null, note: form.elements.orderNote.value.trim(), shipSlot: form.elements.shipSlot.value.trim()
@@ -560,10 +576,7 @@ document.addEventListener('submit', (event) => {
 })
 
 document.addEventListener('change', async (event) => {
-  if (event.target.id === 'sameOrderer' && event.target.checked) {
-    $('receiverName').value = $('ordererName').value
-    $('receiverPhone').value = $('ordererPhone').value
-  }
+  if (event.target.id === 'sameOrderer') updateSameOrderer()
   if (['checkoutCoupon', 'deliveryDistance'].includes(event.target.id)) updateCheckoutTotals()
   if (event.target.dataset.cartNote) await setCart(event.target.dataset.cartNote, cartQuantity(event.target.dataset.cartNote), event.target.value)
 })
