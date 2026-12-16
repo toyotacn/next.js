@@ -73,7 +73,11 @@ svg { width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-width:
 .section-title h2 { margin: 0 0 6px; font-size: 23px; }
 .section-title p { margin: 0; color: var(--muted); font-size: 12px; }
 .kpis { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 15px; margin-bottom: 20px; }
-.kpi { padding: 19px; border: 1px solid rgba(255,255,255,.85); border-radius: 20px; background: rgba(255,255,255,.86); box-shadow: var(--shadow); }
+.kpi { position: relative; padding: 19px; border: 1px solid rgba(255,255,255,.85); border-radius: 20px; background: rgba(255,255,255,.86); box-shadow: var(--shadow); }
+.kpi-link { width: 100%; margin: 0; color: inherit; font: inherit; text-align: left; cursor: pointer; transition: transform .2s, box-shadow .2s; }
+.kpi-link:hover { transform: translateY(-3px); box-shadow: 8px 12px 24px rgba(105,91,102,.2), -4px -4px 12px rgba(255,255,255,.86); }
+.kpi-link:active { transform: translateY(0); }
+.kpi-link:focus-visible { outline: 3px solid rgba(111,151,197,.45); outline-offset: 3px; }
 .kpi-label { color: var(--muted); font-size: 12px; }
 .kpi-value { margin: 9px 0 5px; font-size: 28px; font-weight: 800; }
 .kpi-note { color: #ae9387; font-size: 11px; }

@@ -18,7 +18,7 @@ const featureMeta = [
   ['compass', '花屿罗盘', 'map'], ['care', '花期日历', 'clock'], ['voiceCard', '语音贺卡', 'phone'], ['traceCode', '一束一码', 'order'], ['newUser', '新人优惠', 'ticket']
 ]
 
-const admin = { state: null, module: 'overview', toastTimer: null, authenticated: false }
+const admin = { state: null, module: 'overview', orderFilter: 'all', toastTimer: null, authenticated: false }
 
 async function api(url, options = {}) {
   const config = { credentials: 'same-origin', ...options }
@@ -93,8 +93,10 @@ function render() {
   $('moduleContent').innerHTML = renderers[admin.module]()
 }
 
-function metric(label, value, note) {
-  return `<article class="kpi"><div class="kpi-label">${label}</div><div class="kpi-value">${value}</div><div class="kpi-note">${note}</div></article>`
+function metric(label, value, note, action) {
+  const content = `<div class="kpi-label">${label}</div><div class="kpi-value">${value}</div><div class="kpi-note">${note}</div>`
+  if (!action) return `<article class="kpi">${content}</article>`
+  return `<button class="kpi kpi-link" type="button" data-action="${action}" aria-label="${label}，查看对应页面" title="点击查看${label}">${content}</button>`
 }
 
 function featureSwitches(keys) {
@@ -131,7 +133,7 @@ function renderOverview() {
   const hour = new Date().getHours()
   const greeting = hour < 11 ? '早上好' : hour < 18 ? '下午好' : '晚上好'
   return `<div class="section-title"><div><h2>${greeting}，花房</h2><p>${new Date().toLocaleDateString('zh-CN')} · 数据来自统一运营服务端</p></div><button class="primary-button" data-action="new-product">${icon('plus')} 新建商品</button></div>
-    <div class="kpis">${metric('今日订单', todayCount, `全部门店订单 ${allOrders().length} 笔`)}${metric('待制作', pendingOrders().length, '需要优先处理')}${metric('在售商品', onSale, `花材预警 ${lowStock().length} 项`)}${metric('累计销售额', money(total), '仅统计模拟已支付订单')}</div>
+    <div class="kpis">${metric('今日订单', todayCount, `全部门店订单 ${allOrders().length} 笔`, 'go-today-orders')}${metric('待制作', pendingOrders().length, '需要优先处理', 'go-pending-orders')}${metric('在售商品', onSale, `花材预警 ${lowStock().length} 项`, 'go-products')}${metric('累计销售额', money(total), '仅统计模拟已支付订单', 'go-analytics')}</div>
     <section class="panel"><div class="panel-head"><h3>常用营销开关</h3><span>保存后立即影响前台</span></div>${featureSwitches(['blindbox', 'group', 'seedSystem', 'workshop', 'game', 'lotteryEnabled'])}</section>
     <div class="grid-two"><section class="panel"><div class="panel-head"><h3>销售结构</h3><span>按实际已售商品件数</span></div>${bars(salesStructure())}</section><section class="panel"><div class="panel-head"><h3>今天要做</h3><span>运营任务</span></div><div class="todo-list"><button class="todo-item" data-action="go-orders"><i></i><b>处理待制作订单</b><span>${pendingOrders().length} 单</span></button><button class="todo-item" data-action="go-inventory"><i></i><b>补充低库存花材</b><span>${lowStock().length} 项</span></button><button class="todo-item" data-action="go-marketing"><i></i><b>核对营销活动配置</b><span>每日</span></button></div></section></div>`
 }
@@ -157,8 +159,11 @@ function orderCard(order) {
 
 function renderOrders() {
   const rank = (status) => statusList.indexOf(status)
-  const list = allOrders().filter(matches).sort((a, b) => rank(a.status) - rank(b.status) || new Date(b.createdAt) - new Date(a.createdAt))
-  return `<div class="section-title"><div><h2>订单</h2><p>共 ${list.length} 笔，状态修改后顾客端可读取</p></div></div><div class="order-list">${list.map(orderCard).join('') || '<div class="empty">没有匹配订单</div>'}</div>`
+  const filter = admin.orderFilter || 'all'
+  const scoped = filter === 'today' ? todayOrders() : filter === 'pending' ? pendingOrders() : allOrders()
+  const list = scoped.filter(matches).sort((a, b) => rank(a.status) - rank(b.status) || new Date(b.createdAt) - new Date(a.createdAt))
+  const title = filter === 'today' ? '今日订单' : filter === 'pending' ? '待制作订单' : '订单'
+  return `<div class="section-title"><div><h2>${title}</h2><p>共 ${list.length} 笔，状态修改后顾客端可读取</p></div>${filter !== 'all' ? '<button class="secondary-button" data-action="go-orders">全部订单</button>' : ''}</div><div class="order-list">${list.map(orderCard).join('') || '<div class="empty">没有匹配订单</div>'}</div>`
 }
 
 function renderInventory() {
@@ -280,7 +285,7 @@ $('logoutButton').addEventListener('click', async () => {
 
 document.addEventListener('click', async (event) => {
   const moduleButton = event.target.closest('[data-module]')
-  if (moduleButton) { admin.module = moduleButton.dataset.module; $('adminSearch').value = ''; render(); window.scrollTo({ top: 0, behavior: 'smooth' }); return }
+  if (moduleButton) { admin.module = moduleButton.dataset.module; admin.orderFilter = 'all'; $('adminSearch').value = ''; render(); window.scrollTo({ top: 0, behavior: 'smooth' }); return }
   const button = event.target.closest('[data-action]')
   if (!button) return
   const action = button.dataset.action
@@ -307,7 +312,17 @@ document.addEventListener('click', async (event) => {
     await mutate('/api/admin/features', 'PATCH', { features }, '营销开关已生效')
   }
   else if (action === 'go-inventory') { admin.module = 'inventory'; render() }
-  else if (action === 'go-orders') { admin.module = 'orders'; render() }
+  else if (action === 'go-orders' || action === 'go-today-orders' || action === 'go-pending-orders') {
+    admin.module = 'orders'
+    admin.orderFilter = action === 'go-today-orders' ? 'today' : action === 'go-pending-orders' ? 'pending' : 'all'
+    $('adminSearch').value = ''
+    render()
+  }
+  else if (action === 'go-products' || action === 'go-analytics') {
+    admin.module = action === 'go-products' ? 'products' : 'analytics'
+    $('adminSearch').value = ''
+    render()
+  }
   else if (action === 'go-marketing') { admin.module = 'marketing'; render() }
   else if (action === 'copy-order') {
     const order = allOrders().find((item) => item.id === id)
