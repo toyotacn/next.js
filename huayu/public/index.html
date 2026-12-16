@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#fdfbf7">
+  <title>纯白·花屿</title>
+  <link rel="stylesheet" href="/assets/storefront.css">
+  <script src="/assets/storefront.js" defer></script>
+</head>
+<body>
+  <div class="phone" id="app">
+    <div class="floral-layer" aria-hidden="true"></div>
+    <header class="navbar">
+      <button class="nav-back icon-button" id="backButton" type="button" aria-label="返回" hidden><svg><use href="/assets/icons.svg#back"/></svg></button>
+      <h1 id="navTitle">纯白·花屿</h1>
+      <button class="nav-store icon-button" type="button" data-action="store-info" aria-label="门店信息"><svg><use href="/assets/icons.svg#store"/></svg></button>
+    </header>
+
+    <main class="content">
+      <section class="view" id="homeView" data-view="home">
+        <label class="search-box">
+          <svg><use href="/assets/icons.svg#search"/></svg>
+          <input id="searchInput" type="search" placeholder="搜索花束、场合、花语" aria-label="搜索花束、场合、花语">
+        </label>
+        <nav class="topics" id="topics" aria-label="商品分类"></nav>
+        <section class="hero" id="hero" aria-label="门店推荐"></section>
+        <section class="shortcut-card" id="shortcuts" aria-label="快捷服务"></section>
+        <section class="recommendations">
+          <div class="section-heading"><h2>为你推荐</h2></div>
+          <div class="product-grid" id="productGrid"></div>
+        </section>
+      </section>
+
+      <section class="view" id="categoryView" data-view="category" hidden>
+        <div class="section-heading page-heading"><h2>全部分类</h2><span id="categoryCount"></span></div>
+        <div class="category-chips" id="categoryChips"></div>
+        <div class="product-grid" id="categoryProducts"></div>
+      </section>
+
+      <section class="view" id="cartView" data-view="cart" hidden>
+        <div class="section-heading page-heading"><h2>我的购物车</h2><span>库存由花材实时核算</span></div>
+        <div id="cartList"></div>
+      </section>
+
+      <section class="view" id="meView" data-view="me" hidden>
+        <div id="profilePanel"></div>
+        <div class="personal-grid" id="personalGrid"></div>
+        <div class="menu-panel" id="personalMenu"></div>
+      </section>
+    </main>
+
+    <nav class="tabbar" aria-label="主要导航">
+      <button class="tab active" type="button" data-tab="home"><svg><use href="/assets/icons.svg#home"/></svg><span>首页</span></button>
+      <button class="tab" type="button" data-tab="category"><svg><use href="/assets/icons.svg#grid"/></svg><span>分类</span></button>
+      <button class="tab" type="button" data-tab="cart"><span class="cart-icon"><svg><use href="/assets/icons.svg#cart"/></svg><b id="cartBadge" hidden></b></span><span>购物车</span></button>
+      <button class="tab" type="button" data-tab="me"><svg><use href="/assets/icons.svg#user"/></svg><span>我的</span></button>
+    </nav>
+  </div>
+
+  <dialog class="sheet" id="sheet" aria-labelledby="sheetTitle">
+    <div class="sheet-header"><h2 id="sheetTitle"></h2><button class="icon-button" type="button" data-action="close-sheet" aria-label="关闭"><svg><use href="/assets/icons.svg#close"/></svg></button></div>
+    <div class="sheet-body" id="sheetBody"></div>
+  </dialog>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <div class="loading" id="loading"><span></span><p>正在整理今日花材</p></div>
+</body>
+</html>

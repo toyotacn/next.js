@@ -1,0 +1,16 @@
+{
+  "name": "huayu-mall-server",
+  "version": "1.0.0",
+  "private": true,
+  "description": "纯白·花屿全栈运营模拟商城",
+  "main": "server.js",
+  "type": "commonjs",
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node --watch server.js",
+    "test": "node --test test/api.test.js"
+  }
+}

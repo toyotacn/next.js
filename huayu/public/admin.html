@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f8f4ee">
+  <title>纯白·花屿 · 运营工作台</title>
+  <link rel="stylesheet" href="/assets/admin.css">
+  <script src="/assets/admin.js" defer></script>
+</head>
+<body>
+  <section class="login-screen" id="loginScreen">
+    <div class="floral-layer" aria-hidden="true"></div>
+    <form class="login-card" id="loginForm">
+      <div class="brand-mark">纯</div><p class="eyebrow">FLOWER OPERATIONS</p><h1>纯白·花屿</h1><p>运营工作台</p>
+      <label>管理员账号<input name="username" autocomplete="username" required value="admin"></label>
+      <label>管理员密码<input name="password" type="password" autocomplete="current-password" required value="huayu2026"></label>
+      <button class="primary-button block-button" type="submit">进入工作台</button>
+      <small>演示账号 admin · 密码 huayu2026</small>
+    </form>
+  </section>
+
+  <div class="admin-app" id="adminApp" hidden>
+    <aside class="sidebar">
+      <div class="brand"><strong>纯白·花屿</strong><span>FLOWER OPERATIONS</span></div>
+      <nav class="admin-nav" id="adminNav" aria-label="运营模块">
+        <button class="active" data-module="overview" data-color="pink"><svg><use href="/assets/icons.svg#home"/></svg><span>概览</span></button>
+        <button data-module="products" data-color="purple"><svg><use href="/assets/icons.svg#box"/></svg><span>商品</span></button>
+        <button data-module="orders" data-color="blue"><svg><use href="/assets/icons.svg#order"/></svg><span>订单</span></button>
+        <button data-module="inventory" data-color="green"><svg><use href="/assets/icons.svg#leaf"/></svg><span>花材库存</span></button>
+        <button data-module="marketing" data-color="gold"><svg><use href="/assets/icons.svg#gift"/></svg><span>营销活动</span></button>
+        <button data-module="content" data-color="pink"><svg><use href="/assets/icons.svg#ticket"/></svg><span>内容卡券</span></button>
+        <button data-module="analytics" data-color="cyan"><svg><use href="/assets/icons.svg#chart"/></svg><span>数据报表</span></button>
+        <button data-module="settings" data-color="gray"><svg><use href="/assets/icons.svg#settings"/></svg><span>门店设置</span></button>
+      </nav>
+      <button class="logout" id="logoutButton" type="button"><svg><use href="/assets/icons.svg#logout"/></svg><span>退出登录</span></button>
+    </aside>
+
+    <main class="admin-main">
+      <div class="floral-layer" aria-hidden="true"></div>
+      <header class="topbar">
+        <div class="crumb"><h1 id="moduleTitle">概览</h1><p id="moduleSubtitle">今日门店状态一眼看清</p></div>
+        <label class="admin-search"><svg><use href="/assets/icons.svg#search"/></svg><input id="adminSearch" type="search" placeholder="搜索当前模块" aria-label="搜索当前模块"></label>
+        <button class="icon-button" id="refreshButton" type="button" aria-label="刷新数据"><svg><use href="/assets/icons.svg#settings"/></svg></button>
+      </header>
+      <div class="admin-content">
+        <div id="lowStockAlert"></div>
+        <div id="moduleContent"><div class="loading-inline">正在读取运营数据…</div></div>
+      </div>
+    </main>
+  </div>
+
+  <dialog class="drawer" id="drawer" aria-labelledby="drawerTitle">
+    <div class="drawer-header"><h2 id="drawerTitle"></h2><button class="icon-button" type="button" data-action="close-drawer" aria-label="关闭"><svg><use href="/assets/icons.svg#close"/></svg></button></div>
+    <div class="drawer-body" id="drawerBody"></div>
+  </dialog>
+  <div class="toast" id="adminToast" role="status" aria-live="polite"></div>
+</body>
+</html>
