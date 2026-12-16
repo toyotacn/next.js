@@ -21,7 +21,7 @@ button:disabled { cursor: not-allowed; opacity: .5; }
 button:focus-visible, input:focus-visible, textarea:focus-visible, select:focus-visible { outline: 3px solid rgba(223,68,101,.23); outline-offset: 2px; }
 svg { width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
 [hidden] { display: none !important; }
-.floral-layer { position: fixed; z-index: 0; inset: 0; pointer-events: none; background: url('/assets/floral-frame.svg') top right / 460px 100% no-repeat; opacity: .72; }
+.floral-layer { position: fixed; z-index: 0; inset: 0; pointer-events: none; background-image: url('/assets/floral/pink-branch.png'), url('/assets/floral/pink-branch.png'), url('/assets/floral/pink-branch.png'); background-repeat: no-repeat; background-position: left -52px top 70px, right -48px top 220px, left -42px bottom 20px; background-size: 190px 205px, 210px 227px, 200px 216px; opacity: .78; }
 .icon-button { width: 40px; height: 40px; padding: 0; display: inline-grid; place-items: center; border: 0; border-radius: 50%; background: #f7f3ed; box-shadow: var(--raised); }
 .icon-button svg { width: 19px; height: 19px; }
 .primary-button, .secondary-button, .danger-button { min-height: 40px; padding: 9px 16px; border-radius: 21px; font-weight: 700; }
@@ -118,7 +118,10 @@ td { padding: 14px 15px; border-top: 1px solid #f1ebe5; vertical-align: middle; 
 .stock-number.low { color: #c57c26; }
 .row-actions { display: flex; flex-wrap: wrap; gap: 7px; }
 .order-list { display: grid; gap: 18px; }
-.order-card { overflow: hidden; border: 3px solid rgba(255,255,255,.92); border-radius: 26px; background: rgba(248,247,250,.86); box-shadow: 8px 11px 25px rgba(111,91,105,.16), -4px -4px 12px rgba(255,255,255,.85); backdrop-filter: blur(10px); }
+.order-card { position: relative; isolation: isolate; overflow: hidden; border: 3px solid rgba(255,255,255,.92); border-radius: 26px; background: rgba(248,247,250,.86); box-shadow: 8px 11px 25px rgba(111,91,105,.16), -4px -4px 12px rgba(255,255,255,.85); backdrop-filter: blur(10px); }
+.order-card::before { content: ''; position: absolute; z-index: 3; left: -52px; top: 42px; width: 176px; height: 190px; pointer-events: none; background: url('/assets/floral/pink-branch.png') center / contain no-repeat; transform: rotate(66deg); opacity: .72; }
+.order-card::after { content: ''; position: absolute; z-index: 3; left: 12px; top: 116px; width: 48px; height: 52px; pointer-events: none; background: url('/assets/floral/pink-rose.png') center / contain no-repeat; opacity: .94; }
+.order-card > * { position: relative; z-index: 1; }
 .order-card-head { min-height: 68px; padding: 13px 18px; display: flex; align-items: center; justify-content: space-between; gap: 12px; background: linear-gradient(110deg, rgba(220,228,242,.9), rgba(233,236,245,.82)); }
 .order-number { display: flex; align-items: center; gap: 11px; font-size: 17px; font-weight: 800; }
 .order-number img { width: 44px; height: 44px; object-fit: cover; border: 3px solid #fff; border-radius: 12px; }
@@ -140,6 +143,11 @@ td { padding: 14px 15px; border-top: 1px solid #f1ebe5; vertical-align: middle; 
 .order-items-detail { padding: 10px 0; color: #675e59; line-height: 1.8; }
 .inventory-warning { color: #bf7a25; font-size: 11px; }
 .settings-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px; }
+.visit-settings { grid-column: 1 / -1; }
+.settings-store-images { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; margin: 16px 0; }
+.settings-store-images label { display: grid; gap: 8px; color: var(--muted); font-size: 12px; }
+.settings-store-images img { width: 100%; height: 170px; object-fit: cover; border: 3px solid rgba(255,255,255,.9); border-radius: 18px; box-shadow: var(--shadow); }
+.settings-hint { color: var(--muted); font-size: 12px; line-height: 1.7; }
 .form-grid { display: grid; gap: 14px; }
 .form-row { display: grid; gap: 7px; }
 .form-row.two { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
@@ -211,6 +219,7 @@ td { padding: 14px 15px; border-top: 1px solid #f1ebe5; vertical-align: middle; 
   .kpi { padding: 15px; }
   .kpi-value { font-size: 24px; }
   .feature-grid { grid-template-columns: repeat(2, 1fr); }
+  .settings-store-images { grid-template-columns: 1fr; }
   .table-wrap { overflow: visible; border: 0; background: transparent; box-shadow: none; }
   table, tbody { display: block; }
   thead { display: none; }

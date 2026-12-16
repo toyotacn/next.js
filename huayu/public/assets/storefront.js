@@ -226,7 +226,7 @@ function renderProfile() {
     ['backpack', '我的背包', 'box'], ['garden', '我的花园', 'garden'], ['coupons', '优惠券', 'ticket'], ['workshop', '花艺工作台', 'workshop']
   ].filter(([action]) => action !== 'garden' || feature('seedSystem')).filter(([action]) => action !== 'workshop' || feature('workshop')).map(([action, label, glyph]) => `<button type="button" data-action="${action}">${icon(glyph)}<span>${label}</span></button>`).join('')
   const menu = [
-    ['orders', '我的订单', 'order', true], ['lottery', '限时抽奖', 'lottery', feature('lotteryEnabled')], ['game', '接花小游戏', 'game', feature('game')], ['store-info', '联系商家 / 门店导航', 'map', true]
+    ['orders', '我的订单', 'order', true], ['lottery', '限时抽奖', 'lottery', feature('lotteryEnabled')], ['game', '接花小游戏', 'game', feature('game')], ['store-info', '到店赏花 / 门店导航', 'map', true]
   ]
   $('personalMenu').innerHTML = menu.filter((item) => item[3]).map(([action, label, glyph]) => `<button class="menu-item" type="button" data-action="${action}">${icon(glyph)}<span>${label}</span>${icon('chevron', 'chevron')}</button>`).join('')
 }
@@ -420,9 +420,10 @@ function renderStorePreview() {
   const store = app.state.settings?.store || {}
   const delivery = app.state.settings?.delivery || {}
   const navigation = storeNavigationUri(store)
-  target.innerHTML = `<div class="section-heading"><h2>到店赏花</h2><span>门店实景</span></div><article class="store-home-card">
-    <button class="store-home-photo" type="button" data-action="store-info" aria-label="查看门店实景"><img src="/assets/store/storefront.jpg" alt="纯白·花屿门店外观" loading="lazy"><span>纯白·花屿 · 静安花房</span></button>
-    <div class="store-home-content"><h3>${esc(store.name || '纯白·花屿')}</h3><p>${icon('map')}${esc(store.address || '')}</p><p>${icon('clock')}营业 ${esc(delivery.bizOpen || '09:00')} - ${esc(delivery.bizClose || '21:00')}</p><div class="store-card-actions"><a class="primary-button" href="${esc(navigation)}" target="_blank" rel="noopener">${icon('map')}门店导航</a><button class="secondary-button" type="button" data-action="store-info">门店详情</button></div></div>
+  const storefrontImage = store.storefrontImage || '/assets/store/storefront.jpg'
+  target.innerHTML = `<div class="section-heading"><h2>${esc(store.visitTitle || '到店赏花')}</h2><span>门店实景</span></div><article class="store-home-card">
+    <button class="store-home-photo" type="button" data-action="store-info" aria-label="查看门店实景"><img src="${esc(storefrontImage)}" alt="${esc(store.name || '纯白·花屿')}门店外观" loading="lazy"><span>${esc(store.name || '纯白·花屿')}</span></button>
+    <div class="store-home-content"><h3>${esc(store.name || '纯白·花屿')}</h3><p class="store-visit-subtitle">${esc(store.visitSubtitle || '来静安花房，看看当季花材与花艺师现场制作。')}</p><p>${icon('map')}${esc(store.address || '')}</p><p>${icon('clock')}营业 ${esc(delivery.bizOpen || '09:00')} - ${esc(delivery.bizClose || '21:00')}</p><div class="store-card-actions"><a class="primary-button" href="${esc(navigation)}" target="_blank" rel="noopener">${icon('map')}门店导航</a><button class="secondary-button" type="button" data-action="store-info">门店详情</button></div></div>
     <button class="store-map-thumb" type="button" data-action="store-info" aria-label="查看门店地图"><img src="/assets/store/map.svg" alt="纯白·花屿位于南京西路1266号的地图示意" loading="lazy"></button>
   </article>`
 }
@@ -432,7 +433,9 @@ function openStoreInfo() {
   const delivery = app.state.settings?.delivery || {}
   const navigation = storeNavigationUri(store)
   const phone = String(store.phone || '').replace(/\s/g, '')
-  openSheet('门店信息', `<div class="store-gallery"><figure><img src="/assets/store/storefront.jpg" alt="纯白·花屿门店外观"><figcaption>门店外观</figcaption></figure><figure><img src="/assets/store/workshop.jpg" alt="纯白·花屿花艺工作区"><figcaption>花艺工作区</figcaption></figure></div>
+  const storefrontImage = store.storefrontImage || '/assets/store/storefront.jpg'
+  const workshopImage = store.workshopImage || '/assets/store/workshop.jpg'
+  openSheet(store.visitTitle || '到店赏花', `<div class="store-gallery"><figure><img src="${esc(storefrontImage)}" alt="${esc(store.name || '纯白·花屿')}门店外观"><figcaption>门店外观</figcaption></figure><figure><img src="${esc(workshopImage)}" alt="${esc(store.name || '纯白·花屿')}花艺工作区"><figcaption>花艺工作区</figcaption></figure></div>
     <div class="store-map"><img src="/assets/store/map.svg" alt="门店地图示意，位于上海市静安区南京西路1266号"><a href="${esc(navigation)}" target="_blank" rel="noopener" aria-label="打开高德地图导航">${icon('map')}去这里</a></div>
     <div class="content-card store-contact-card"><h2>${esc(store.name || '纯白·花屿')}</h2><p>${icon('map')}${esc(store.address || '')}</p><p>${icon('phone')}${esc(store.phone || '')}</p><p>${icon('clock')}营业 ${esc(delivery.bizOpen || '09:00')} - ${esc(delivery.bizClose || '21:00')}</p><span class="status">${delivery.acceptOrders === false ? '当前暂停接单' : '当前接受订单与预订'}</span></div>
     <div class="store-detail-actions"><a class="primary-button" href="${esc(navigation)}" target="_blank" rel="noopener">${icon('map')}开始导航</a><a class="secondary-button" href="tel:${esc(phone)}">${icon('phone')}联系门店</a></div>`)

@@ -643,9 +643,14 @@ function createAppServer(options = {}) {
         const settings = await database.transact((draft) => {
           if (settingsBody.store !== undefined) {
             if (!isObject(settingsBody.store)) fail(400, 'INVALID_INPUT', 'settings.store必须是对象')
-            for (const key of ['name', 'phone', 'address']) {
+            for (const key of ['name', 'phone', 'address', 'visitTitle', 'visitSubtitle']) {
               if (settingsBody.store[key] !== undefined) {
                 draft.settings.store[key] = stringValue(settingsBody.store[key], `settings.store.${key}`, 200)
+              }
+            }
+            for (const key of ['storefrontImage', 'workshopImage']) {
+              if (settingsBody.store[key] !== undefined) {
+                draft.settings.store[key] = stringValue(settingsBody.store[key], `settings.store.${key}`, 500)
               }
             }
             if (settingsBody.store.lng !== undefined) {

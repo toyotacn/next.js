@@ -356,18 +356,30 @@ test('设置支持管理端嵌套结构并同步到前台', async () => {
     method: 'PATCH',
     body: {
       settings: {
-        store: { name: '嵌套设置花店', phone: '021-12345678' },
+        store: {
+          name: '嵌套设置花店',
+          phone: '021-12345678',
+          visitTitle: '周末到店赏花',
+          visitSubtitle: '到店挑选当季花材',
+          storefrontImage: '/assets/store/storefront.jpg',
+          workshopImage: '/assets/store/workshop.jpg',
+        },
         delivery: { radius: 5, perKm: 3, acceptOrders: true },
       },
     },
   })
   assert.equal(response.status, 200, JSON.stringify(response.data))
   assert.equal(response.data.store.name, '嵌套设置花店')
+  assert.equal(response.data.store.visitTitle, '周末到店赏花')
+  assert.equal(response.data.store.workshopImage, '/assets/store/workshop.jpg')
   assert.equal(response.data.delivery.radius, 5)
 
   const store = (await customer.request('/api/store')).data
   assert.equal(store.settings.store.name, '嵌套设置花店')
   assert.equal(store.settings.store.phone, '021-12345678')
+  assert.equal(store.settings.store.visitTitle, '周末到店赏花')
+  assert.equal(store.settings.store.visitSubtitle, '到店挑选当季花材')
+  assert.equal(store.settings.store.storefrontImage, '/assets/store/storefront.jpg')
   assert.equal(store.settings.delivery.radius, 5)
   assert.equal(store.settings.delivery.perKm, 3)
 })
