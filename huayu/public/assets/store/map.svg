@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="420" viewBox="0 0 720 420" fill="none">
+  <rect width="720" height="420" rx="24" fill="#f3f1eb"/>
+  <g fill="#e8e9e2"><path d="M0 22h164v88H0zM196 0h143v93H196zM374 0h158v76H374zM566 0h154v112H566zM0 151h126v101H0zM164 137h175v114H164zM377 116h142v126H377zM559 151h161v90H559zM0 293h171v127H0zM210 288h131v132H210zM376 287h171v133H376zM588 278h132v142H588z"/></g>
+  <g fill="#dfe8da"><path d="M20 169h81v59H20zM589 18h105v67H589zM403 314h111v78H403z"/></g>
+  <g stroke="#fff" stroke-width="18" stroke-linecap="round"><path d="M-20 130 740 264"/><path d="M152-20 184 440"/><path d="M353-20 365 440"/><path d="M548-20 568 440"/><path d="M-20 278 740 126"/></g>
+  <g stroke="#d7d3ca" stroke-width="1.5" stroke-dasharray="7 8"><path d="M-20 130 740 264"/><path d="M152-20 184 440"/><path d="M353-20 365 440"/><path d="M548-20 568 440"/><path d="M-20 278 740 126"/></g>
+  <g fill="#9b9b94" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="15"><text x="270" y="151" transform="rotate(10 270 151)">南京西路</text><text x="398" y="239" transform="rotate(-10 398 239)">延安中路</text><text x="129" y="215" transform="rotate(85 129 215)">常德路</text><text x="526" y="202" transform="rotate(85 526 202)">铜仁路</text></g>
+  <g transform="translate(361 172)"><path d="M0-52c-25 0-44 19-44 43 0 33 44 70 44 70S44 24 44-9c0-24-19-43-44-43Z" fill="#df4465" stroke="#fff" stroke-width="5"/><circle cy="-10" r="14" fill="#fff"/></g>
+  <g transform="translate(361 264)"><rect x="-104" y="-25" width="208" height="50" rx="18" fill="#fff" opacity=".96"/><text text-anchor="middle" y="-1" fill="#332f2d" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="17" font-weight="700">纯白·花屿</text><text text-anchor="middle" y="17" fill="#948981" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="11">南京西路1266号</text></g>
+  <g transform="translate(650 365)" fill="#8c8c84" font-family="sans-serif" font-size="11"><text text-anchor="end">地图示意 · 点击导航</text></g>
+</svg>

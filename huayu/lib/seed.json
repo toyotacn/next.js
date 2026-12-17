@@ -1,0 +1,576 @@
+{
+  "products": [
+    {
+      "id": "g1",
+      "name": "红玫瑰复古花束",
+      "category": "告白",
+      "price": 168,
+      "marketPrice": 228,
+      "status": "上架",
+      "image": "/assets/products/rose-classic.jpg",
+      "description": "红玫瑰与尤加利叶组成的热烈告白花束。",
+      "tags": [
+        "红玫瑰",
+        "告白",
+        "热卖"
+      ],
+      "recipes": {
+        "rose": 11,
+        "eucalyptus": 1,
+        "paper": 1
+      },
+      "recipe": {
+        "rose": 11,
+        "eucalyptus": 1,
+        "paper": 1
+      },
+      "stock": 43
+    },
+    {
+      "id": "g2",
+      "name": "午后花园",
+      "category": "花束",
+      "price": 228,
+      "marketPrice": 298,
+      "status": "上架",
+      "image": "/assets/products/mixed.jpg",
+      "description": "玫瑰与郁金香交织，留住午后花园的温柔。",
+      "tags": [
+        "混合花束",
+        "郁金香"
+      ],
+      "recipes": {
+        "rose": 6,
+        "tulip": 6,
+        "eucalyptus": 1,
+        "paper": 1
+      },
+      "recipe": {
+        "rose": 6,
+        "tulip": 6,
+        "eucalyptus": 1,
+        "paper": 1
+      },
+      "stock": 46
+    },
+    {
+      "id": "g3",
+      "name": "春日信笺",
+      "category": "花束",
+      "price": 148,
+      "marketPrice": 188,
+      "status": "上架",
+      "image": "/assets/products/tulip.jpg",
+      "description": "清新郁金香花束，把春日写成一封温柔信笺。",
+      "tags": [
+        "郁金香",
+        "春日"
+      ],
+      "recipes": {
+        "tulip": 9,
+        "eucalyptus": 1,
+        "paper": 1
+      },
+      "recipe": {
+        "tulip": 9,
+        "eucalyptus": 1,
+        "paper": 1
+      },
+      "stock": 31
+    },
+    {
+      "id": "g4",
+      "name": "向阳向日葵花束",
+      "category": "慰问",
+      "price": 128,
+      "marketPrice": 168,
+      "status": "上架",
+      "image": "/assets/products/sunflower-classic.jpg",
+      "description": "明亮向日葵搭配清新叶材，送去温暖与力量。",
+      "tags": [
+        "向日葵",
+        "慰问"
+      ],
+      "recipes": {
+        "sunflower": 6,
+        "eucalyptus": 1,
+        "paper": 1
+      },
+      "recipe": {
+        "sunflower": 6,
+        "eucalyptus": 1,
+        "paper": 1
+      },
+      "stock": 39
+    },
+    {
+      "id": "g5",
+      "name": "商务花礼",
+      "category": "生日",
+      "price": 268,
+      "marketPrice": 368,
+      "status": "上架",
+      "image": "/assets/products/business.jpg",
+      "description": "蝴蝶兰与玫瑰构成雅致花礼，适合正式赠礼。",
+      "tags": [
+        "蝴蝶兰",
+        "商务",
+        "生日"
+      ],
+      "recipes": {
+        "orchid": 3,
+        "rose": 4,
+        "eucalyptus": 1,
+        "paper": 1
+      },
+      "recipe": {
+        "orchid": 3,
+        "rose": 4,
+        "eucalyptus": 1,
+        "paper": 1
+      },
+      "stock": 19
+    },
+    {
+      "id": "b1",
+      "name": "18点余花盲盒",
+      "category": "盲盒",
+      "price": 69,
+      "marketPrice": 129,
+      "status": "上架",
+      "image": "/assets/products/tulip.jpg",
+      "description": "每日余花随机搭配，让每一枝花都有新的归宿。",
+      "tags": [
+        "盲盒",
+        "每日限定"
+      ],
+      "recipes": {
+        "rose": 3,
+        "tulip": 3,
+        "eucalyptus": 1,
+        "paper": 1
+      },
+      "recipe": {
+        "rose": 3,
+        "tulip": 3,
+        "eucalyptus": 1,
+        "paper": 1
+      },
+      "stock": 93
+    }
+  ],
+  "inventory": [
+    {
+      "id": "rose",
+      "name": "红玫瑰",
+      "unit": "枝",
+      "stock": 500,
+      "sold": 27,
+      "warning": 80,
+      "supplier": "云南鲜花基地",
+      "available": 473
+    },
+    {
+      "id": "tulip",
+      "name": "郁金香",
+      "unit": "枝",
+      "stock": 300,
+      "sold": 21,
+      "warning": 50,
+      "supplier": "春日花卉合作社",
+      "available": 279
+    },
+    {
+      "id": "eucalyptus",
+      "name": "尤加利叶",
+      "unit": "份",
+      "stock": 200,
+      "sold": 7,
+      "warning": 30,
+      "supplier": "绿叶植配中心",
+      "available": 193
+    },
+    {
+      "id": "paper",
+      "name": "牛皮纸",
+      "unit": "张",
+      "stock": 300,
+      "sold": 7,
+      "warning": 50,
+      "supplier": "花礼包装工坊",
+      "available": 293
+    },
+    {
+      "id": "sunflower",
+      "name": "向日葵",
+      "unit": "朵",
+      "stock": 240,
+      "sold": 6,
+      "warning": 40,
+      "supplier": "向阳花田",
+      "available": 234
+    },
+    {
+      "id": "orchid",
+      "name": "蝴蝶兰",
+      "unit": "枝",
+      "stock": 60,
+      "sold": 3,
+      "warning": 10,
+      "supplier": "清雅兰园",
+      "available": 57
+    }
+  ],
+  "orders": [
+    {
+      "id": "HY-DEMO-001",
+      "customerId": "demo-customer-1",
+      "items": [
+        {
+          "productId": "g1",
+          "name": "红玫瑰复古花束",
+          "quantity": 1,
+          "unitPrice": 168,
+          "category": "告白"
+        }
+      ],
+      "ordererName": "演示顾客",
+      "ordererPhone": "13800138000",
+      "receiverName": "演示收花人",
+      "receiverPhone": "13900139000",
+      "address": "花屿市春晓路18号",
+      "deliveryMethod": "delivery",
+      "distance": 2,
+      "subtotal": 168,
+      "deliveryFee": 0,
+      "discount": 0,
+      "total": 168,
+      "note": "",
+      "shipSlot": "尽快送达",
+      "status": "待制作",
+      "paymentStatus": "paid",
+      "createdAt": "2026-12-17T09:30:52.980Z"
+    },
+    {
+      "id": "HY-DEMO-002",
+      "customerId": "demo-customer-2",
+      "items": [
+        {
+          "productId": "g3",
+          "name": "春日信笺",
+          "quantity": 1,
+          "unitPrice": 148,
+          "category": "花束"
+        },
+        {
+          "productId": "g4",
+          "name": "向阳向日葵花束",
+          "quantity": 1,
+          "unitPrice": 128,
+          "category": "慰问"
+        }
+      ],
+      "ordererName": "演示顾客",
+      "ordererPhone": "13800138000",
+      "receiverName": "演示收花人",
+      "receiverPhone": "13900139000",
+      "address": "花屿市春晓路18号",
+      "deliveryMethod": "delivery",
+      "distance": 2,
+      "subtotal": 276,
+      "deliveryFee": 0,
+      "discount": 0,
+      "total": 276,
+      "note": "",
+      "shipSlot": "尽快送达",
+      "status": "制作中",
+      "paymentStatus": "paid",
+      "createdAt": "2026-12-17T08:35:52.980Z"
+    },
+    {
+      "id": "HY-DEMO-003",
+      "customerId": "demo-customer-1",
+      "items": [
+        {
+          "productId": "g2",
+          "name": "午后花园",
+          "quantity": 1,
+          "unitPrice": 228,
+          "category": "花束"
+        }
+      ],
+      "ordererName": "演示顾客",
+      "ordererPhone": "13800138000",
+      "receiverName": "演示收花人",
+      "receiverPhone": "13900139000",
+      "address": "花屿市春晓路18号",
+      "deliveryMethod": "delivery",
+      "distance": 2,
+      "subtotal": 228,
+      "deliveryFee": 0,
+      "discount": 0,
+      "total": 228,
+      "note": "",
+      "shipSlot": "尽快送达",
+      "status": "配送中",
+      "paymentStatus": "paid",
+      "createdAt": "2026-12-17T01:45:52.980Z"
+    },
+    {
+      "id": "HY-DEMO-004",
+      "customerId": "demo-customer-2",
+      "items": [
+        {
+          "productId": "g5",
+          "name": "商务花礼",
+          "quantity": 1,
+          "unitPrice": 268,
+          "category": "生日"
+        }
+      ],
+      "ordererName": "演示顾客",
+      "ordererPhone": "13800138000",
+      "receiverName": "演示收花人",
+      "receiverPhone": "13900139000",
+      "address": "门店自提",
+      "deliveryMethod": "pickup",
+      "distance": 0,
+      "subtotal": 268,
+      "deliveryFee": 0,
+      "discount": 0,
+      "total": 268,
+      "note": "",
+      "shipSlot": "尽快送达",
+      "status": "已完成",
+      "paymentStatus": "paid",
+      "createdAt": "2026-12-16T07:45:52.980Z"
+    },
+    {
+      "id": "HY-DEMO-005",
+      "customerId": "demo-customer-3",
+      "items": [
+        {
+          "productId": "b1",
+          "name": "18点余花盲盒",
+          "quantity": 2,
+          "unitPrice": 69,
+          "category": "盲盒"
+        }
+      ],
+      "ordererName": "演示顾客",
+      "ordererPhone": "13800138000",
+      "receiverName": "演示收花人",
+      "receiverPhone": "13900139000",
+      "address": "花屿市春晓路18号",
+      "deliveryMethod": "delivery",
+      "distance": 2,
+      "subtotal": 138,
+      "deliveryFee": 0,
+      "discount": 0,
+      "total": 138,
+      "note": "",
+      "shipSlot": "尽快送达",
+      "status": "已完成",
+      "paymentStatus": "paid",
+      "createdAt": "2026-12-14T09:45:52.980Z"
+    }
+  ],
+  "coupons": [
+    {
+      "id": "coupon-welcome",
+      "title": "新客见面礼",
+      "amount": 20,
+      "threshold": 168,
+      "tag": "新客",
+      "status": "active",
+      "validDays": 30,
+      "total": null
+    },
+    {
+      "id": "coupon-spring",
+      "title": "春日鲜花券",
+      "amount": 12,
+      "threshold": 99,
+      "tag": "春日",
+      "status": "active",
+      "validDays": 30,
+      "total": null
+    },
+    {
+      "id": "coupon-next",
+      "title": "下单回馈券",
+      "amount": 15,
+      "threshold": 129,
+      "tag": "回馈",
+      "status": "active",
+      "validDays": 30,
+      "total": null
+    },
+    {
+      "id": "coupon-craft",
+      "title": "工坊奖励券",
+      "amount": 15,
+      "threshold": 80,
+      "tag": "工坊",
+      "status": "active",
+      "validDays": 30,
+      "total": null
+    }
+  ],
+  "banners": [
+    {
+      "id": "banner-1",
+      "title": "向阳而生",
+      "subtitle": "一束向日葵，把温暖和力量送给重要的人",
+      "image": "/assets/products/hero-sunflower.jpg",
+      "productId": "g4",
+      "status": "active"
+    },
+    {
+      "id": "banner-2",
+      "title": "把心意交给花",
+      "subtitle": "今日鲜花，准时送达",
+      "image": "/assets/products/rose-classic.jpg",
+      "productId": "g1",
+      "status": "active"
+    },
+    {
+      "id": "banner-3",
+      "title": "午后花园",
+      "subtitle": "一束花，装下整个春天",
+      "image": "/assets/products/mixed.jpg",
+      "productId": "g2",
+      "status": "active"
+    },
+    {
+      "id": "banner-4",
+      "title": "18点余花盲盒",
+      "subtitle": "限时惊喜，让美好不被辜负",
+      "image": "/assets/products/tulip.jpg",
+      "productId": "b1",
+      "status": "active"
+    }
+  ],
+  "features": {
+    "compass": true,
+    "care": true,
+    "blindbox": true,
+    "group": true,
+    "seedSystem": true,
+    "workshop": true,
+    "game": true,
+    "voiceCard": true,
+    "traceCode": true,
+    "lotteryEnabled": true,
+    "newUser": true
+  },
+  "settings": {
+    "store": {
+      "name": "纯白·花屿 · 静安花房",
+      "phone": "021-6200 0826",
+      "address": "上海市静安区南京西路1266号（演示门店）",
+      "visitTitle": "到店赏花",
+      "visitSubtitle": "来静安花房，看看当季花材与花艺师现场制作。",
+      "storefrontImage": "/assets/store/storefront.jpg",
+      "workshopImage": "/assets/store/workshop.jpg",
+      "lng": 121.455,
+      "lat": 31.23
+    },
+    "delivery": {
+      "radius": 3,
+      "perKm": 2,
+      "timeStart": "09:00",
+      "timeEnd": "21:00",
+      "bizOpen": "00:00",
+      "bizClose": "23:59",
+      "acceptOrders": true
+    }
+  },
+  "seedTypes": [
+    {
+      "id": "seed-rose",
+      "name": "玫瑰种子",
+      "growthMinutes": 60,
+      "flowerName": "红玫瑰",
+      "score": 20
+    },
+    {
+      "id": "seed-tulip",
+      "name": "郁金香种子",
+      "growthMinutes": 45,
+      "flowerName": "郁金香",
+      "score": 16
+    },
+    {
+      "id": "seed-sunflower",
+      "name": "向日葵种子",
+      "growthMinutes": 90,
+      "flowerName": "向日葵",
+      "score": 30
+    }
+  ],
+  "workshopTemplates": [
+    {
+      "id": "workshop-mini",
+      "name": "迷你桌花",
+      "description": "将一朵收获的花制成桌花。",
+      "requiredFlowers": 1,
+      "costScore": 20
+    },
+    {
+      "id": "workshop-wreath",
+      "name": "永生花环",
+      "description": "用两朵花制作纪念花环。",
+      "requiredFlowers": 2,
+      "costScore": 50
+    }
+  ],
+  "lottery": {
+    "enabled": true,
+    "dailyLimit": 3,
+    "prizes": [
+      {
+        "id": "prize-score-10",
+        "name": "10积分",
+        "type": "score",
+        "value": 10,
+        "weight": 40
+      },
+      {
+        "id": "prize-score-30",
+        "name": "30积分",
+        "type": "score",
+        "value": 30,
+        "weight": 20
+      },
+      {
+        "id": "prize-coupon",
+        "name": "春日鲜花券",
+        "type": "coupon",
+        "value": "coupon-spring",
+        "weight": 20
+      },
+      {
+        "id": "prize-seed",
+        "name": "随机种子",
+        "type": "seed",
+        "value": "",
+        "weight": 15
+      },
+      {
+        "id": "prize-none",
+        "name": "谢谢参与",
+        "type": "none",
+        "value": 0,
+        "weight": 5
+      }
+    ]
+  },
+  "gameConfig": {
+    "enabled": true,
+    "duration": 30,
+    "dailyLimit": 3,
+    "maxScore": 100000
+  },
+  "customers": []
+}
