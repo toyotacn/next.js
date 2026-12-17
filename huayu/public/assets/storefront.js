@@ -93,8 +93,6 @@ function renderAll() {
 function updateNavigation() {
   document.querySelectorAll('[data-view]').forEach((view) => view.hidden = view.dataset.view !== app.tab)
   document.querySelectorAll('[data-tab]').forEach((button) => button.classList.toggle('active', button.dataset.tab === app.tab))
-  const titles = { home: '纯白·花屿', category: '全部分类', cart: '购物车', me: '个人中心' }
-  $('navTitle').textContent = titles[app.tab]
   const count = cartRows().reduce((sum, item) => sum + item.quantity, 0)
   $('cartBadge').textContent = count > 99 ? '99+' : count
   $('cartBadge').hidden = !count
